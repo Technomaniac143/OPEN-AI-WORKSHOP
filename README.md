@@ -1,6 +1,6 @@
 # AFTERHOURS
 
-Open `index.html` in a browser to view the site. It is a static, dependency-free four-page website; Google Fonts are optional and fall back to local sans-serif fonts when offline.
+Open `index.html` in a browser to view the site. It is a static, dependency-free four-page website; Google Fonts are optional and fall back to local sans-serif fonts when offline. The home hero layers a lightweight cursor-reactive canvas thread field over original crystal-orb SVG artwork, with restrained aurora and electric-line motion inspired by the supplied React Bits references.
 
 ## Editable festival information
 
