@@ -1,0 +1,30 @@
+/* React Bits component placement and AFTERHOURS integration */
+.hero:before{content:none!important}
+.hero-home{isolation:isolate}
+.hero-copy{position:relative;z-index:2}
+.hero-art{z-index:1}
+.crystal-ball-wrap{position:absolute;inset:8% 2% 8% 0;z-index:1;isolation:isolate}
+.crystal-ball-wrap .crystalized-ball{position:absolute;inset:0;width:100%;height:100%;background:transparent}
+.crystal-ball-wrap canvas{width:100%!important;height:100%!important;display:block}
+.hero-art .art-topline,.hero-art .art-caption{z-index:4}
+.hero-art .orbit-note{z-index:5}
+.page-hero{isolation:isolate}
+.page-hero-content{position:relative;z-index:2}
+.page-aurora{position:absolute!important;inset:0;z-index:0;opacity:.48;pointer-events:none;mix-blend-mode:screen}
+.page-aurora .soft-aurora,.page-aurora .soft-aurora__canvas{width:100%;height:100%}
+.page-aurora canvas{pointer-events:none!important}
+.about-mark{isolation:isolate;overflow:hidden}
+.about-strands{position:absolute!important;inset:4%;width:92%;height:92%;z-index:0}
+.about-strands canvas{width:100%;height:100%;display:block}
+.about-mark-caption{z-index:2;padding:8px 12px;background:#08080a55}
+.ticket-strip{position:relative;isolation:isolate;overflow:hidden}
+.ticket-wave-layer{position:absolute;inset:0 0 0 32%;z-index:-1;opacity:.62;pointer-events:auto}
+.ticket-wave-layer,.ticket-wave-layer .plasma-wave-container,.ticket-wave-layer .plasma-wave-canvas{width:100%;height:100%}
+.ticket-wave-layer canvas{width:100%;height:100%;display:block}
+.brand-mark{display:grid;place-items:center;overflow:visible}
+.brand-mark .electric-logo{position:absolute;inset:-5px;width:44px;height:44px;overflow:visible}
+.brand-mark .electric-logo canvas{display:block;width:100%;height:100%}
+.brand-mark:hover{filter:drop-shadow(0 0 8px #ff2f8799)}
+.ticket-strip-icon,.ticket-strip p,.ticket-strip .strip-mark{position:relative;z-index:1}
+@media(max-width:680px){.crystal-ball-wrap{inset:7% 0}.page-aurora{opacity:.34}.ticket-wave-layer{inset:0 0 0 12%;opacity:.46}.brand-mark .electric-logo{inset:-4px;width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.page-aurora,.ticket-wave-layer{animation:none!important}}
