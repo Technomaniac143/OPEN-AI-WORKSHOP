@@ -1,0 +1,70 @@
+/* ── Music note marks ─────────────────────────────────────── */
+.note { display: inline-block; overflow: visible; --tone: var(--pink); }
+.note.tone-pink { --tone: var(--pink); }
+.note.tone-violet { --tone: var(--violet); }
+.note.tone-lime { --tone: var(--lime); }
+.note.tone-ink { --tone: var(--text); }
+.note-head { fill: var(--tone); }
+.note-stroke { fill: none; stroke: var(--tone); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.note-beam { stroke-width: 7; stroke-linecap: butt; }
+.note-beam-2 { stroke-width: 5; }
+.note { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--tone) 55%, transparent)); }
+
+/* Draw: strokes trace in, then heads pop, then the note settles into a beat. */
+.motion-draw .note-stroke { stroke-dasharray: 1; stroke-dashoffset: 1; animation: noteDraw 1.1s var(--ease) forwards; }
+.motion-draw .note-stem { animation-delay: .15s; }
+.motion-draw .note-flag, .motion-draw .note-beam { animation-delay: .55s; }
+.motion-draw .note-beam-2 { animation-delay: .75s; }
+.motion-draw .note-head { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: headPop .5s cubic-bezier(.3, 1.6, .5, 1) .05s forwards; }
+.motion-draw.note-beamed .beamed-right .note-head { animation-delay: .3s; }
+.motion-draw.note-quaver { animation: quaverSwing 2.4s ease-in-out 1.6s infinite; transform-origin: 35% 85%; }
+.motion-draw.note-beamed .beamed-left, .motion-draw.note-beamed .beamed-right { animation: beatHop 1s cubic-bezier(.5, 0, .5, 1) 1.6s infinite; transform-box: fill-box; }
+.motion-draw.note-beamed .beamed-right { animation-delay: 2.1s; }
+
+/* Bounce: a looping beat with no draw-in. */
+.motion-bounce.note-quaver { animation: quaverSwing 2.4s ease-in-out infinite; transform-origin: 35% 85%; }
+.motion-bounce.note-beamed .beamed-left, .motion-bounce.note-beamed .beamed-right { animation: beatHop 1s cubic-bezier(.5, 0, .5, 1) infinite; transform-box: fill-box; }
+.motion-bounce.note-beamed .beamed-right { animation-delay: .5s; }
+
+@keyframes noteDraw { to { stroke-dashoffset: 0; } }
+@keyframes headPop { to { transform: scale(1); } }
+@keyframes quaverSwing { 0%, 100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(7deg) translateY(-6px); } }
+@keyframes beatHop { 0%, 60%, 100% { transform: translateY(0); } 25% { transform: translateY(-5px); } }
+
+/* ── Equaliser ─────────────────────────────────────────────── */
+.equalizer { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.equalizer i { width: 3px; height: 100%; background: currentColor; transform-origin: bottom; animation: eq .9s ease-in-out calc(var(--i) * -.23s) infinite alternate; }
+@keyframes eq { 0% { transform: scaleY(.2); } 50% { transform: scaleY(1); } 100% { transform: scaleY(.45); } }
+
+/* ── Drifting note field ───────────────────────────────────── */
+.note-field { position: absolute; inset: 0; pointer-events: none; overflow: hidden; --px: 0; --py: 0; }
+.field-note {
+  position: absolute; left: var(--x); top: var(--y); opacity: calc(.12 + var(--depth) * .35);
+  transform: translate3d(calc(var(--px) * var(--depth) * -60px), calc(var(--py) * var(--depth) * -60px), 0);
+  transition: transform .9s var(--ease);
+}
+.field-note > .note { animation: fieldFloat var(--dur) ease-in-out var(--delay) infinite; filter: blur(calc((1 - var(--depth)) * 1.6px)) drop-shadow(0 0 12px color-mix(in srgb, var(--tone) 50%, transparent)); }
+@keyframes fieldFloat {
+  0% { transform: translateY(0) rotate(var(--rot)); }
+  50% { transform: translateY(-38px) rotate(calc(var(--rot) * -1)); }
+  100% { transform: translateY(0) rotate(var(--rot)); }
+}
+
+/* ── Click bursts ──────────────────────────────────────────── */
+.click-notes { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+.click-note { position: fixed; width: 16px; height: 24px; margin: -12px 0 0 -8px; color: var(--pink); animation: clickBurst .8s cubic-bezier(.2, .7, .3, 1) forwards; }
+.click-note.is-violet { color: var(--violet); }
+.click-note svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 6px currentColor); }
+.click-note ellipse { fill: currentColor; }
+.click-note path { fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; }
+@keyframes clickBurst {
+  0% { transform: translate(0, 0) scale(.4) rotate(0); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(1) rotate(var(--r)); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note, .note *, .field-note > .note, .equalizer i { animation: none !important; }
+  .motion-draw .note-stroke { stroke-dashoffset: 0; }
+  .motion-draw .note-head { transform: none; }
+  .field-note { transition: none; transform: none; }
+}
